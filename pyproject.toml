@@ -1,0 +1,21 @@
+[project]
+name = "hr-assistant"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Manuel Pierangeli",email = "manuel.pierangeli97@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "chainlit (>=2.12.0,<3.0.0)",
+    "chromadb (>=1.5.9,<2.0.0)",
+    "openai (>=3.63.0,<4.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "hr_assistant", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
