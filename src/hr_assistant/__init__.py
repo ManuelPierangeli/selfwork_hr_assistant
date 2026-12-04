@@ -7,11 +7,10 @@ from chromadb.utils import embedding_functions
 from config import Config
 from utils import LLMHelper
 
-documents, metadatas, ids = DocumentProcessor.process_documents()
-
-#store dei dati 
 db = Database()
-db.add_documents(documents, metadatas, ids)
+
+added, updated, removed = DocumentProcessor.process_documents(db)
+print(f"Document sync complete: {added} added, {updated} updated, {removed} removed")
 
 # inizio chat
 @cl.on_chat_start
@@ -23,7 +22,8 @@ def start():
             {
                 "role": "developer",
                 "content": """
-                        Sei un assistente specializzato nel mondo HR, rispondi in modo professionale e sintetico. Il tuo ruolo è individuare il candidato ideale rispetto alle richieste dell'utente. Non inventare
+                        Sei un assistente specializzato nel mondo HR, rispondi in modo professionale e sintetico.
+                        Il tuo ruolo è individuare il candidato ideale rispetto alle richieste dell'utente. Non inventare
                         """,
             }
         ],
