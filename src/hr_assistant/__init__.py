@@ -45,8 +45,9 @@ async def handle_message(message: cl.Message):
     context = f"CONTESTO: nome file {results['metadatas'][0][0]['source']}. Paragrafo più significativo: {results['documents'][0][0]}"
 
     candidate_name = await LLMHelper.get_candidate_name(context_lines)
+    candidate_file_name = await LLMHelper.get_candidate_file_name(context_lines)
 
-    prompt = LLMHelper.create_prompt(context,user_question,candidate_name)
+    prompt = LLMHelper.create_prompt(context,user_question,candidate_name,candidate_file_name)
 
     messages = cl.user_session.get("messages", [])
     messages.append({"role": "user", "content": prompt})
