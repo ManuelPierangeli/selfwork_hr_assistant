@@ -67,14 +67,15 @@ class LLMHelper:
         return response.choices[0].message.content
     
     @staticmethod
-    def create_prompt(context, question, candidate_name, candidate_file_name):
+    def create_prompt(context, question, candidate_file_name):
         return f"""
             Dato il seguente contesto: [[[{context}]]].
             Rispondi alla domanda dell'utente: [[[ {question}]]] .
             Spiega che nel file individuato c'e' il profilo piu' adatto. 
             Devi essere sintentico e dettagliato.
             Assicurati di nominare il Nome dei file: [[[ {candidate_file_name} ]]].
-            Assicurati di indicare il nome del candidato: [[[ {candidate_name} ]]].
+            Assicurati di nominare il file solo alla fine della risposta. 
             Argometa la scelta utilizzando il contenuto del testo individuato nel contesto.
+            Alla fine del tuo ragionamento,riporta le informazioni del candidato.
             Se non trovi corrispondeza in nessun cv non inventare.
-                """
+            """

@@ -26,12 +26,6 @@ async def on_action(action: cl.Action):
 
     await cl.Message(message).send()
 
-# @cl.action_callback("say_hello")
-# async def on_action(action: cl.Action):
-#     action = action.payload["value"]
-#     await cl.Message(f"Hello {action}").send()
-
-
 # inizio chat
 @cl.on_chat_start
 async def start():
@@ -76,16 +70,15 @@ async def handle_message(message: cl.Message):
     results = db.query(user_question)
 
     filename = results["metadatas"][0][0]["source"]
-    context_lines = DocumentProcessor.read_first_lines(
+    candidate_info = DocumentProcessor.read_first_lines(
         os.path.join(Config.DOCUMENTS_DIR, filename), 10
     )
 
-    context = f"CONTESTO: nome file {results['metadatas'][0][0]['source']}. Paragrafo più significativo: {results['documents'][0][0]}"
+    context = f"CONTESTO: nome file {results['metadatas'][0][0]['source']} ecco il paragrafo piu' significativo: {results['documents'][0][0]}, ecco la parte iniziale del file con le informazioni del candidato: {candidate_info}"
 
-    candidate_name = await LLMHelper.get_candidate_name(context_lines)
-    candidate_file_name = await LLMHelper.get_candidate_file_name(context_lines)
+    candidate_file_name = await LLMHelper.get_candidate_file_name(candidate_info)
 
-    prompt = LLMHelper.create_prompt(context,user_question,candidate_name,candidate_file_name)
+    prompt = LLMHelper.create_prompt(context,user_question,candidate_file_name)
 
     messages = cl.user_session.get("messages", [])
     messages.append({"role": "user", "content": prompt})

@@ -1,0 +1,225 @@
+### ELENA CONTI
+
+Senior Data & AI Engineer - Machine Learning Platforms  
+
+Email: elena.conti@email.com  
+
+Tel: +39 338 4921084  
+
+Milano, Italia  
+
+LinkedIn: linkedin.com/in/elenaconti  
+
+GitHub: github.com/elenaconti
+
+
+
+### PROFILO PROFESSIONALE
+
+Senior Data & AI Engineer con 12 anni di esperienza nella progettazione e sviluppo di pipeline dati, piattaforme di machine learning e sistemi AI in produzione. Specializzata in data lakehouse, inferenza distribuita e MLOps. Comprovata esperienza nella guida di team tecnici e nell'implementazione di modelli che elaborano centinaia di milioni di eventi al giorno.
+
+
+
+### ESPERIENZA PROFESSIONALE
+
+
+
+### Principal AI & Data Architect | DataPulse Labs | 2020 - Presente
+
+- Guida di un team di 14 ingegneri dati e machine learning in progetti enterprise
+
+- Progettazione di una piattaforma MLOps centralizzata per oltre 40 modelli in produzione
+
+- Riduzione del 55% dei costi GPU attraverso quantizzazione, batching e autoscaling
+
+- Implementazione di pipeline CI/CD/CT per addestramento, validazione e rilascio automatizzato
+
+- Migrazione da batch notturni legacy a streaming real-time su eventi ad alto volume
+
+- Riduzione del 75% del tempo di deployment dei modelli attraverso automazione
+
+
+
+### Senior Data Engineer | FinSight Analytics | 2016 - 2020
+
+- Sviluppo di data warehouse e lakehouse ad alte prestazioni per servizi finanziari
+
+- Implementazione di feature store distribuiti per modelli di rischio e frode
+
+- Ottimizzazione delle query e delle trasformazioni con riduzione del 65% dei tempi di esecuzione
+
+- Progettazione di API interne e servizi di scoring a bassa latenza
+
+- Implementazione di code di eventi e orchestrazione per flussi asincroni
+
+
+
+### Data & Backend Developer | SmartRetail Systems | 2014 - 2016
+
+- Sviluppo di dashboard analitiche e interfacce di monitoraggio dati
+
+- Implementazione di servizi backend orientati agli eventi
+
+- Creazione di sistemi di data quality, alerting e osservabilità
+
+- Ottimizzazione schemi relazionali e indicizzazione per carichi analitici
+
+- Implementazione di controlli di accesso e governance sui dataset sensibili
+
+
+
+### COMPETENZE TECNICHE
+
+
+
+### Linguaggi di Programmazione
+
+- Python
+
+- SQL
+
+- Scala
+
+- Rust
+
+- Bash
+
+
+
+### Data & Streaming
+
+- Apache Spark
+
+- Apache Kafka
+
+- dbt
+
+- Apache Airflow
+
+- Delta Lake
+
+
+
+### Machine Learning & AI
+
+- PyTorch
+
+- scikit-learn
+
+- Hugging Face Transformers
+
+- vLLM
+
+- MLflow
+
+
+
+### Database & Storage
+
+- Snowflake
+
+- PostgreSQL
+
+- ClickHouse
+
+- Pinecone
+
+- MinIO
+
+
+
+### Cloud & DevOps
+
+- GCP (BigQuery, Vertex AI, GKE, GCS)
+
+- Docker
+
+- Kubernetes
+
+- Terraform
+
+- GitHub Actions
+
+
+
+### Architetture & Metodologie
+
+- Data Mesh & Lakehouse
+
+- Event-Driven Data Pipelines
+
+- MLOps & LLMOps
+
+- Data Governance
+
+- Agile/Scrum
+
+
+
+### PROGETTI SIGNIFICATIVI
+
+
+
+### Motore Real-Time per Rilevamento Frodi
+
+- Elaborazione di oltre 25.000 eventi al secondo a bassa latenza
+
+- Integrazione di feature online e modelli ensemble in produzione
+
+- Alta disponibilità con 99.98% uptime
+
+- Autoscaling dinamico in base al volume del traffico
+
+
+
+### Piattaforma RAG Enterprise
+
+- Supporto per oltre 200.000 utenti aziendali attivi
+
+- Indicizzazione ibrida semantica e keyword su milioni di documenti
+
+- Caching semantico e risposte citate con controllo accessi
+
+- Telemetria e valutazione continua di qualità e latenza
+
+
+
+### CERTIFICAZIONI
+
+- Google Cloud Professional Data Engineer
+
+- Certified Kubernetes Application Developer (CKAD)
+
+- Databricks Certified Associate Developer for Apache Spark
+
+- AWS Certified Machine Learning - Specialty
+
+- Microsoft Certified: Azure Data Engineer Associate
+
+
+
+### FORMAZIONE
+
+- Master in Data Science | Politecnico di Milano | 2014
+
+- Laurea in Informatica | Università degli Studi di Milano | 2012
+
+
+
+### PUBBLICAZIONI E CONFERENZE
+
+- Speaker a Data Council Europe 2024: "Cost-Efficient LLM Inference at Scale"
+
+- Autrice di "Production Data Pipelines with Spark and Kafka" - Nord Press, 2022
+
+- Contributor a progetti open source: Apache Airflow, dbt-core
+
+
+
+### LINGUE
+
+- Italiano: Madrelingua
+
+- Inglese: Fluente (C2)
+
+- Spagnolo: Intermedio (B2)

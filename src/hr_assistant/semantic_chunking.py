@@ -3,98 +3,64 @@ import numpy as np
 from langchain_openai import OpenAIEmbeddings
 from sklearn.metrics.pairwise import cosine_similarity
 from config import Config
+
 class SemanticChunking:
-    def calculate_cosine_distances(sentences):
-        distances = []
-        for i in range(len(sentences) -1):
-            embedding_current = sentences[i]["combined_sentence_embedding"]
-            embedding_next = sentences[i + 1]["combined_sentence_embedding"]
-
-            similarity = cosine_similarity([embedding_current], [embedding_next])[0][0]
-
-            distance = 1 - similarity
-
-            distances.append(distance)
-
-            sentences[i]["distance_to_next"] = distance
-
-        return distances, sentences
+    def __init__(self, breakpoint_percentile=95, buffer_size = 1):
+        self.embeddings = OpenAIEmbeddings(
+            model=Config.MODEL_NAME,
+            openai_api_key = Config.OPENAI_KEY)
+        self.breakpoint_percentile = breakpoint_percentile
+        self.buffer_size = buffer_size
 
 
-    def combine_senteces(sentences, buffer_size=1):
-        for i in range(len(sentences)):
-            combined_sentence = ""
+    def _process_senteces(self, text):
+        sentences = [
+            {"sentence": s, "index": i} for i, s in enumerate(re.split(r"(?<=[.?!])\s+", text))
+        ]
 
-            for j in range(i - buffer_size, i):
-                if j >= 0:
-                    combined_sentence += sentences[j]["sentence"] + " "
+        for i, current in enumerate(sentences):
+            context_range = range(
+                max (0, i - self.buffer_size),
+                min(len(sentences), i + self.buffer_size + 1)
+            )
 
-            combined_sentence += sentences[i]["sentence"]
-
-            for j in range(i + 1,i + 1 + buffer_size):
-                if j < len(sentences):
-                    combined_sentence += " " + sentences[j]["sentence"]
-
-            sentences[i]["combined_sentence"] = combined_sentence
-
+            current["combined_sentence"] = " ".join(
+                sentences[j]["sentence"] for j in context_range
+            )
+ 
         return sentences
 
-    @staticmethod
-    def chunk_it(txt):
-        single_sentences_list = re.split(r"(?<=[.!?])\s+", txt)
-        print(enumerate(single_sentences_list))
-
-        sentences = [
-            {"sentence": x, "index": i} for i, x in enumerate(single_sentences_list)
-        ]
-        print(sentences)
-        sentences = SemanticChunking.combine_senteces(sentences)
-        print(sentences)
-
-
-        oaiembeds = OpenAIEmbeddings(
-            model=Config.MODEL_NAME,
-            openai_api_key = Config.OPENAI_KEY
+    def _calculate_distances(self, sentences):
+        embeddings = self.embeddings.embed_documents(
+            [s["combined_sentence"] for s in sentences]
         )
 
-        embeddings = oaiembeds.embed_documents(
-            [x["combined_sentence"] for x in sentences]
-        )
+        distances = []
 
-        for i, sentence in enumerate(sentences):
-            sentence["combined_sentence_embedding"] = embeddings[i]
+        for i in range(len(sentences) - 1):
+            distance = 1 - cosine_similarity([embeddings[i]], [embeddings[i + 1]])[0][0]
+            distances.append(distance)
 
-        distances, sentences = SemanticChunking.calculate_cosine_distances(sentences)
+        return distances
 
-        breakpoint_percentile_threshold = 95
-        breakpoint_distance_threshold = np.percentile(
-            distances, breakpoint_percentile_threshold
-        )
 
-        num_distances_above_threshold = len(
-            [x for x in distances if x > breakpoint_distance_threshold]
-        )
+    def chunk_text(self, txt):
 
-        indices_above_thresh = [
-            i for i, x in enumerate(distances) if x > breakpoint_distance_threshold
-        ]
+        #process
+        sentences = self._process_senteces(txt)
 
-        start_index = 0
+        #calculate distance
+        distances = self._calculate_distances(sentences)
+
+        threshold = np.percentile(distances, self.breakpoint_percentile)
+        split_points = [i for i, d in enumerate(distances) if d > threshold]
 
         chunks = []
+        start = 0
 
-        for index in indices_above_thresh:
-
-            end_index = index
-
-            group = sentences[start_index : end_index + 1]
-            combined_text = " ".join(d["sentence"] for d in group)
-            chunks.append(combined_text)
-
-            start_index = index + 1
-
-        if start_index < len(sentences):
-            combined_text = " ".join([d["sentence"] for d in sentences[start_index:]])
-            chunks.append(combined_text)
+        for point in split_points + [len(sentences) - 1]:
+            chunk = " ".join(s["sentence"] for s in sentences[start : point + 1])
+            chunks.append(chunk)
+            start = point + 1
 
         return chunks

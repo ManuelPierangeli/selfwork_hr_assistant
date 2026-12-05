@@ -6925,4 +6925,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13,<3.14"
-content-hash = "11224aba82fb7cb1274c6b3a81a88bfd35a07286f2b4eb3016ac0451112dc5d4"
+content-hash = "fe9cc1e2a35e80886eee244e0984d70077e40198166d24f42b56293ef84ff228"
